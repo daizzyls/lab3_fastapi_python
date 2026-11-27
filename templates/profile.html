@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}ПРОФИЛЬ · {{ user.login }}{% endblock %}
+
+{% block content %}
+<section class="page wrap">
+  <p class="kicker">// ЛИЧНЫЙ ПРОФИЛЬ</p>
+  <h1 class="display sm"><span class="gold">{{ user.login }}</span></h1>
+
+  <div class="prof-grid">
+    <div class="prof-card reveal">
+      <img class="prof-ava" src="{{ user.avatar or '/static/img/ghost.png' }}"
+           alt="аватар" onerror="this.classList.add('prof-ava--ghost')">
+      <div class="prof-info">
+        <p class="badge badge--{{ user.role }}">{{ user.role }}</p>
+        <ul class="prof-meta">
+          <li><span>роль:</span> {{ user.role }}</li>
+          <li><span>сессия:</span> продлевается активностью, максимум 5 минут тишины</li>
+          <li><span>пароль:</span> хранится зашифрованным в users.csv</li>
+        </ul>
+        <form method="post" action="/logout" data-log-on-submit="auth:logout">
+          <button class="btn"><span>Выйти из империи</span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="prof-logs reveal">
+      <h2>Мои действия (лог)</h2>
+      <ul class="loglist">
+        {% for l in logs %}<li>{{ l }}</li>{% else %}<li>Пока тихо — даже эхо не отвечает.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

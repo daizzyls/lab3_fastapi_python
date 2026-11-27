@@ -1,0 +1,67 @@
+{% set role = user.role if user else 'anon' %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}ДРЕВНИЙ МИР · 163{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Oswald:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body data-role="{{ role }}">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="/">ДМ<b>·</b>163
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </a>
+    <nav class="nav">
+      <a href="/">Карта</a>
+      <a href="/#letopis">Летопись</a>
+      {% if role == 'admin' %}<a class="nav-hot" href="/edit">Редактор</a>{% endif %}
+      {% if role != 'anon' %}
+        <a href="/profile">Профиль</a>
+        <span class="sess" id="sessTimer" title="до конца сессии">5:00</span>
+        <form method="post" action="/logout" class="nav-logout" data-log-on-submit="auth:logout">
+          <button class="btn btn-mini"><span>Выйти</span></button>
+        </form>
+      {% else %}
+        <a class="btn btn-mini" href="/login"><span>Войти</span></a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-line">163ONMYMIND ✦ GONEFLUDD ✦ ДРЕВНИЙ МИР НА КАРТЕ ✦ РИМ · КАРФАГЕН · КЕМЕТ · ПЕРСИЯ · ХАНЬ · ХАНСТВО 163 ✦ СЕССИЯ 5 МИНУТ ✦ ТРИ УРОВНЯ ДОСТУПА ✦&nbsp;</span>
+    <span class="ticker-line">163ONMYMIND ✦ GONEFLUDD ✦ ДРЕВНИЙ МИР НА КАРТЕ ✦ РИМ · КАРФАГЕН · КЕМЕТ · ПЕРСИЯ · ХАНЬ · ХАНСТВО 163 ✦ СЕССИЯ 5 МИНУТ ✦ ТРИ УРОВНЯ ДОСТУПА ✦&nbsp;</span>
+  </div>
+</div>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="ticker ticker--rev" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-line ticker-line--red">КАРФАГЕН ДОЛЖЕН БЫТЬ РАЗРУШЕН ✦ ПРИШЁЛ · УВИДЕЛ · ЗАЧИТАЛ ✦ ХАНСТВО 163 НЕ ПЛАТИТ НАЛОГИ ✦ БАШНЯ GONEFLUDD СЛЫШНА ЗА ТРИ ИМПЕРИИ ✦&nbsp;</span>
+      <span class="ticker-line ticker-line--red">КАРФАГЕН ДОЛЖЕН БЫТЬ РАЗРУШЕН ✦ ПРИШЁЛ · УВИДЕЛ · ЗАЧИТАЛ ✦ ХАНСТВО 163 НЕ ПЛАТИТ НАЛОГИ ✦ БАШНЯ GONEFLUDD СЛЫШНА ЗА ТРИ ИМПЕРИИ ✦&nbsp;</span>
+    </div>
+  </div>
+  <div class="wrap footer-in">
+    <p>FASTAPI LAB — users.csv · data.csv · logs · HTTPS · сессия 05:00</p>
+    <p class="footer-names">163ONMYMIND <b>✦</b> GONEFLUDD <b>✦</b> MMXXVI</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/js/main.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

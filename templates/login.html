@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}ВХОД В ИМПЕРИЮ · 163{% endblock %}
+
+{% block content %}
+<section class="auth wrap">
+  <div class="auth-side">
+    <p class="kicker">// АВТОРИЗАЦИЯ</p>
+    <h1 class="display sm">
+      <span>Вход в</span>
+      <span class="gold">империю</span>
+    </h1>
+    <div class="stickers">
+      <span class="sticker sticker--red">NO PASS — NO STUDIO</span>
+      <span class="sticker sticker--gold">5 МИНУТ НА СЕССИЮ</span>
+    </div>
+    <ul class="auth-perks">
+      <li><b>аноним</b> — не может ничего, даже слушать</li>
+      <li><b>читатель</b> — видит летопись и профиль, молча</li>
+      <li><b>админ</b> — правит всё, как продюсер — треклист</li>
+    </ul>
+  </div>
+
+  <div class="auth-panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="in" type="button">Вход</button>
+      <button class="tab" data-tab="up" type="button">Регистрация</button>
+    </div>
+
+    {% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+    {% if ok %}<div class="flash ok">{{ ok }}</div>{% endif %}
+
+    <form id="tab-in" class="auth-form" method="post" action="/login" data-log-on-submit="auth:login">
+      <label>Логин
+        <input name="login" autocomplete="username" required>
+      </label>
+      <label>Пароль
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn"><span>Войти →</span></button>
+    </form>
+
+    <form id="tab-up" class="auth-form hidden" method="post" action="/register"
+          enctype="multipart/form-data" data-log-on-submit="auth:register">
+      <label>Логин
+        <input name="login" autocomplete="username" required>
+      </label>
+      <label>Пароль
+        <input type="password" name="password" autocomplete="new-password" required minlength="4">
+      </label>
+      <label>Аватар (картинка)
+        <input type="file" name="avatar" accept="image/*">
+      </label>
+      <button class="btn btn-red"><span>Записать первый трек →</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

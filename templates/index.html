@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}ДРЕВНИЙ МИР НА КАРТЕ ✦ WHYD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="intro wrap">
+  <div class="wm" aria-hidden="true">163</div>
+  <p class="kicker">// FASTAPI LAB · ИНТЕРАКТИВНАЯ КАРТА ДРЕВНЕГО МИРА</p>
+  <h1 class="display">
+    <span>Древний</span>
+    <span class="outline">мир на</span>
+    <span class="gold">карте <em>by WHYD</em></span>
+  </h1>
+  <div class="stickers">
+    <span class="sticker sticker--red">ANCIENT</span>
+    <span class="sticker sticker--gold">WORLD</span>
+    <span class="sticker sticker--bone">MAP</span>
+  </div>
+  <p class="lede">Пять эпох — от Кира до Августа. Границы настоящие, как их рисуют историки,
+    названия — оригинальные. Тыкни по державе — откроется её карточка и её известный мир.
+    Повторный тык — и снова вся карта перед тобой.</p>
+  <div class="stat-row">
+    <div class="stat"><b>5</b><span>эпох на таймлайне</span></div>
+    <div class="stat"><b>14</b><span>держав в базе</span></div>
+    <div class="stat"><b>05:00</b><span>сессия до сброса</span></div>
+    <div class="stat"><b>∞</b><span>позитива</span></div>
+  </div>
+</section>
+
+<section class="map-section wrap" id="map-sec">
+  <div class="sec-head reveal">
+    <h2>Карта древнего мира</h2>
+    <p class="hint">выбери эпоху → тыкни по державе → карточка · повторный тык — вся карта</p>
+  </div>
+
+  <div class="era-row reveal" id="eraRow"></div>
+  <p class="era-note reveal" id="eraNote"></p>
+  <div class="chips reveal" id="chips"></div>
+
+  <div class="map-wrap reveal">
+    <div id="map"></div>
+    <aside class="ccard" id="ccard" aria-live="polite"></aside>
+    <div class="legend">
+      <span><i class="lg lg-sel"></i>выбрана</span>
+      <span><i class="lg lg-known"></i>известный им мир</span>
+      <span><i class="lg lg-dim"></i>остальные земли</span>
+    </div>
+    <div class="veil" id="veil"><span>гружу эпоху…</span></div>
+  </div>
+</section>
+
+<section class="letopis wrap" id="letopis">
+  <div class="sec-head reveal">
+    <h2>Летопись</h2>
+    {% if role == 'admin' %}<a class="btn btn-line" href="/edit"><span>✎ Редактировать</span></a>{% endif %}
+  </div>
+
+  {% if role == 'anon' %}
+    <div class="locked reveal">
+      <p class="locked-big">Летопись под замком.</p>
+      <p>Аноним на этой карте — никто: ни читать, ни менять.
+        <a href="/login">Войди</a>, чтобы получить роль читателя,
+        или попроси админа выдать тебе куплет в хоре.</p>
+    </div>
+  {% else %}
+    {% for b in content %}
+      <article class="block reveal">
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+      </article>
+    {% else %}
+      <div class="locked reveal"><p>Летопись пуста. Админ, добавь первый блок через редактор.</p></div>
+    {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}РЕДАКТОР ЛЕТОПИСИ · 163{% endblock %}
+
+{% block content %}
+<section class="page wrap">
+  <p class="kicker">// РЕЖИМ АДМИНА</p>
+  <h1 class="display sm"><span class="outline">Редактор</span> <span class="gold">летописи</span></h1>
+  <p class="page-sub">Меняй куплеты главной страницы. Всё сохраняется в data.csv, каждое действие — в logs.</p>
+
+  <form method="post" action="/edit" class="edit-form" data-log-on-submit="edit:save">
+    {% for b in content %}
+      <fieldset class="edit-block">
+        <legend>Блок {{ loop.index }}</legend>
+        <label>Заголовок <input name="title" value="{{ b.title }}"></label>
+        <label>Текст <textarea name="text" rows="3">{{ b.text }}</textarea></label>
+        <label class="del"><input type="checkbox" name="delete" value="{{ loop.index0 }}"> удалить блок</label>
+      </fieldset>
+    {% endfor %}
+    <div id="newblocks"></div>
+    <div class="edit-actions">
+      <button type="button" class="btn btn-line" id="addBlock"><span>+ Добавить блок</span></button>
+      <button class="btn"><span>Сохранить</span></button>
+    </div>
+  </form>
+</section>
+{% endblock %}
