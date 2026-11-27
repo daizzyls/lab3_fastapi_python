@@ -21,7 +21,7 @@ CYP_ROUNDS = 100_000
 # ── сессии ──
 TIME_TO_LEAVE = 5 * 60                 # 5 минут тишины — сессия умирает
 SESSIONS: dict[str, dict] = {}         # токен → {login, role, avatar, last_seen}
-COOKIE_SECURE = True                   # кука только по HTTPS. Запускаешь БЕЗ ssl — поставь False
+COOKIE_SECURE = True                   # кука только по HTTPS. Запуск БЕЗ ssl → поставь False
 
 # ── аватары: белый список и лимит ──
 ALLOWED_AVATAR_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
