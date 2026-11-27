@@ -2,26 +2,46 @@ import csv
 import hashlib
 import hmac
 import secrets
+import time
+from datetime import datetime
 
+from fastapi.requests import Request
+
+from cfg import (
+    CYP_ROUNDS,
+    DATA_CSV,
+    LOG_FILE,
+    SESSIONS,
+    TIME_TO_LEAVE,
+    USER_FIELD,
+    USERS_CSV,
+)
 from default_content import DEFAULT_CONTENT
-from main import CYP_ROUNDS, DATA_CSV, USER_FIELD, USERS_CSV
+
+#=========================LOGING
+
+def write_log(login: str, action: str) -> None:
+    """Единственная точка записи в файл logs."""
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(LOG_FILE, "a", encoding="utf-8") as f:   # "a" = дописать в конец
+        f.write(f"{stamp} | {login} | {action}\n")
+
+
+def log_action(request: Request, action: str) -> None:
+    """Запись действия от имени текущего пользователя (или anon)."""
+    user = current_user(request)
+    write_log(user["login"] if user else "anon", action)
 
 
 def read_content() -> list[dict]:
-    """Читает блоки летописи из data.csv.
-    Если файла ещё нет — создаёт его со стартовым содержимым."""
-
-    
     if not DATA_CSV.exists():
         with open(DATA_CSV, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=["title", "text"])
-            writer.writeheader()          
-            writer.writerows(DEFAULT_CONTENT)  
-
-
+            writer.writeheader()
+            writer.writerows(DEFAULT_CONTENT)
     with open(DATA_CSV, "r", newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)        
-        return list(reader)         
+        return list(csv.DictReader(f))
+
 
 
 def hash_password(password: str) -> str:
@@ -62,12 +82,13 @@ def get_user(login: str) -> dict | None:
             return row
     return None
 
-def add_user(login : str , password : str  , avatar : str = ""):
+def add_user(login : str , password : str  , avatar : str = "" , role : str = "reader"):
     with open(USERS_CSV , 'a' , newline='' , encoding='utf-8') as f :
         csv.DictWriter(f , fieldnames=USER_FIELD).writerow({
             "login" : login,
             "password" : password,
             "avatar" : avatar,
+            "role": role,
         })
 
 
@@ -76,9 +97,51 @@ def ensure_users_csv() -> None:
     if not USERS_CSV.exists():
         with open(USERS_CSV, "w", newline="", encoding="utf-8") as f:
             csv.DictWriter(f, fieldnames=USER_FIELD).writeheader()
-        add_user("admin", "admin123")                   # логин admin / пароль admin123
+        add_user("admin", "admin123" , role="admin")                   # логин admin / пароль admin123
         print("!! Создан users.csv. Админ по умолчанию: admin / admin123")
 
+
+#=======================SESSIONS
+def create_session(login: str, role: str, avatar: str = "") -> str:
+    """Создаёт сессию и возвращает токен для куки."""
+    token = secrets.token_urlsafe(32)          # 256 бит случайности, URL-безопасных
+    SESSIONS[token] = {
+        "login": login,
+        "role": role,
+        "avatar": avatar,
+        "last_seen": time.time(),              
+    }
+    return token
+
+
+def get_session(request: Request) -> dict | None:
+    """Достаёт сессию из куки. Протухшую — уничтожает. Свежую — продлевает."""
+    token = request.cookies.get("session")
+    if not token:
+        return None
+    sess = SESSIONS.get(token)
+    if sess is None:                            
+        return None
+    if time.time() - sess["last_seen"] > TIME_TO_LEAVE:
+        SESSIONS.pop(token, None)               
+        return None
+    sess["last_seen"] = time.time()             
+    return sess
+
+
+
+def destroy_session(request: Request) -> None:
+    token = request.cookies.get("session")
+    if token:
+        SESSIONS.pop(token, None)
+
+
+def current_user(request: Request) -> dict | None:
+    """То, что ждут шаблоны: {'login','role','avatar'} или None для анонима."""
+    sess = get_session(request)
+    if sess is None:
+        return None
+    return {"login": sess["login"], "role": sess["role"], "avatar": sess["avatar"]}
 
 
 
