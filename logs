@@ -1,0 +1,39 @@
+2026-11-27 18:41:28 | anon | GET / -> 200
+2026-11-27 18:41:28 | anon | action: page:map-opened
+2026-11-27 18:41:28 | anon | POST /api/log -> 200
+2026-11-27 18:41:37 | anon | GET /login -> 200
+2026-11-27 18:42:16 | admin | auth:login:ok
+2026-11-27 18:42:16 | anon | POST /login -> 303
+2026-11-27 18:42:16 | admin | GET / -> 200
+2026-11-27 18:42:16 | admin | action: page:map-opened
+2026-11-27 18:42:16 | admin | POST /api/log -> 200
+2026-11-27 18:42:31 | admin | GET /edit -> 200
+2026-11-27 18:42:46 | admin | action: edit:add-block
+2026-11-27 18:42:46 | admin | POST /api/log -> 200
+2026-11-27 18:42:56 | admin | edit:save blocks=3 deleted=[]
+2026-11-27 18:42:56 | admin | POST /edit -> 303
+2026-11-27 18:42:56 | admin | GET /edit -> 200
+2026-11-27 18:43:02 | admin | GET /profile -> 200
+2026-11-27 18:43:12 | admin | GET /profile -> 200
+2026-11-27 18:43:34 | admin | auth:logout
+2026-11-27 18:43:34 | anon | POST /logout -> 303
+2026-11-27 18:43:34 | anon | GET /login -> 200
+2026-11-27 18:43:36 | anon | action: auth:tab:up
+2026-11-27 18:43:36 | anon | POST /api/log -> 200
+2026-11-27 18:44:08 | anon | auth:register:fail:papa
+2026-11-27 18:44:08 | anon | POST /register -> 200
+2026-11-27 18:44:12 | anon | action: auth:tab:up
+2026-11-27 18:44:12 | anon | POST /api/log -> 200
+2026-11-27 18:44:27 | papa | auth:register:ok
+2026-11-27 18:44:27 | anon | POST /register -> 303
+2026-11-27 18:44:27 | papa | GET / -> 200
+2026-11-27 18:44:27 | papa | action: page:map-opened
+2026-11-27 18:44:27 | papa | POST /api/log -> 200
+2026-11-27 18:44:30 | papa | GET /profile -> 200
+2026-11-27 18:44:36 | papa | GET / -> 200
+2026-11-27 18:44:36 | papa | action: page:map-opened
+2026-11-27 18:44:36 | papa | POST /api/log -> 200
+2026-11-27 18:44:56 | papa | action: era:bc1
+2026-11-27 18:44:56 | papa | POST /api/log -> 200
+2026-11-27 18:44:58 | papa | action: era:bc200
+2026-11-27 18:44:58 | papa | POST /api/log -> 200
